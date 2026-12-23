@@ -1,14 +1,19 @@
-name: Crear IPA
+name: IPA
 on: [push, workflow_dispatch]
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+concurrency:
+  group: ipa
+  cancel-in-progress: true
 jobs:
   ipa:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - run: brew install xcodegen && xcodegen
-      - run: xcodebuild -project Chispa.xcodeproj -scheme Chispa -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
-      - run: mkdir Payload && cp -r build/Build/Products/Release-iphoneos/Chispa.app Payload/ && zip -r Chispa.ipa Payload
+      - run: xcodebuild -project Chispa.xcodeproj -target Chispa -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/build" build
+      - run: mkdir Payload && cp -R build/Release-iphoneos/Chispa.app Payload/ && zip -r Chispa.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
-          name: Chispa-ipa
+          name: Chispa
           path: Chispa.ipa
