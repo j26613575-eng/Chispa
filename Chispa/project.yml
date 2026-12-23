@@ -1,18 +1,16 @@
 name: Chispa
 options:
-  deploymentTarget:
-    iOS: "17.0"
+  bundleIdPrefix: app.chispa
 targets:
   Chispa:
     type: application
     platform: iOS
-    sources: [Sources]
-    settings:
-      PRODUCT_BUNDLE_IDENTIFIER: com.ejemplo.chispa
+    deploymentTarget: "17.0"
+    sources: [App.swift, Extras.swift]
     info:
       path: Info.plist
       properties:
         UILaunchScreen: {}
-        NSLocationWhenInUseUsageDescription: Para mostrarte en el mapa junto a tus amigos.
-        NSMotionUsageDescription: Para detectar cuando chocas el móvil.
-    scheme: {}
+        NSLocationWhenInUseUsageDescription: "Chispa muestra tu ubicación a las personas de tu grupo."
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: app.chispa.ios
